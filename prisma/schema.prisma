@@ -1,0 +1,29 @@
+generator client {
+ provider = "prisma-client"
+ output = "../src/generated/prisma"
+ moduleFormat = "esm"
+ importFileExtension = "js"
+}
+
+datasource db {
+ provider = "sqlite"
+}
+
+enum TaskStatus {
+ todo
+ doing
+ done
+}
+
+enum Priority {
+ low
+ normal
+ high
+}
+
+model Task {
+ id Int @id @default(autoincrement())
+ title String
+ status TaskStatus @default(todo)
+ priority Priority @default(normal)
+}
